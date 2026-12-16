@@ -1,9 +1,11 @@
-import { createShortUrl,redirect } from "../controllers/url.controller.js";
+import { createShortUrl,redirect,handleDeleteUrl,handleGetStats } from "../controllers/url.controller.js";
 import Router from "express"
 const router=Router();
 
 router.post("/createShortUrl",createShortUrl);
-router.get("/:shortcode",redirect);
+router.get("/:shortCode",redirect);
+router.get("/:shortCode/stats",handleGetStats);
+router.delete("/:shortCode",handleDeleteUrl);
 
 
 
