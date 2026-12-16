@@ -1,8 +1,7 @@
-import urlModel from "../models/url.model.js";
-import { createShortLink,getLongUrlByCode } from "../services/url.services.js";
+import { createShortLink,getLongUrlByCode,isValid,getUrlStats,deleteShortLink } from "../services/url.services.js";
 async function createShortUrl(req,res) {
     try {
-         const {longUrl} = req.body;
+    const {longUrl} = req.body;
     if(!longUrl){
         return res.status(400).json({message:"bad request"})
     }
@@ -16,7 +15,7 @@ async function createShortUrl(req,res) {
     })
     } 
     catch (error) {
-        return res.status(500).json({message:"server error",error})
+        return res.status(500).json({message:"server error",error:error.message})
     }
 }
 
@@ -32,8 +31,44 @@ async function redirect(req,res) {
         res.redirect(302,longUrl);
     } 
     catch (error) {
-        return res.status(500).json({message:"server error",error})
+        return res.status(500).json({message:"server error",error:error.message})
     }
 }
 
-export  {createShortUrl,redirect};
+async function handleGetStats(req,res){
+    try {
+           const {shortCode} = req.params;
+      const stats=await getUrlStats(shortCode);
+      if(!stats){
+        return res.status(404).json({message:"not found the stats"});
+      }
+      res.status(200).json({
+        message:"stats are...",
+        stats
+      })
+    } catch (error) {
+       return res.status(500).json({message:"server error",error:error.message})
+    }
+   
+}
+
+async function handleDeleteUrl(req,res) {
+    try {
+     const {shortCode}=req.params;
+    const deleted=await deleteShortLink(shortCode);
+    if(!deleted){
+        return res.status(404).json({
+            message:"not link found"
+        })
+    }
+    res.status(200).json({
+        message:"link deleted",
+        deleted
+    })
+     
+    } catch (error) {
+      return res.status(500).json({message:"server error",errerror:error.messageor})
+    }
+}
+
+export  {createShortUrl,redirect,handleGetStats,handleDeleteUrl};
