@@ -37,7 +37,7 @@ export const tokenbucketlimiter = async (req, res, next) => {
   const capacity = 10;          // max capacity of 10 tokens
   const refill_rate = 10 / 60;  // refills 1 token every 6 seconds
   const now = Math.floor(Date.now() / 1000);
-
+  //eval function will execute the whole script uninterrupted
   try {
     const allowed = await redis.eval(
       TOKEN_BUCKET_SCRIPT,
