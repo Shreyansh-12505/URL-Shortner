@@ -1,7 +1,7 @@
 import crypto from "crypto"
 import urlModel from "../models/url.model.js";
 import redis from "../db/redis.js";
-import { waitForRedisReady } from "ioredis/built/cluster/util.js";
+
 
 const isValid=async (rawUrl)=>{
 try {

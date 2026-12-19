@@ -1,5 +1,5 @@
 import app from "./src/app.js";
-import redis from "./src/db/redis.js";
+
 import db from "./src/db/db.js";
 import dotenv from "dotenv"
 dotenv.config();
